@@ -15,12 +15,12 @@ import {
 import Button from '../../components/common/Button';
 import Card from '../../components/common/Card';
 import Badge from '../../components/common/Badge';
-import { ROUTES } from '../../constants/routes';
+import JobData from '../../components/jobs/JobData';
+import { ROUTES, getJobDetailsPath } from '../../constants/routes';
 import { ROLES } from '../../constants/roles';
 import {
   HOW_IT_WORKS_STEPS,
   PLATFORM_HIGHLIGHTS,
-  PREVIEW_SAMPLE_ROLES,
   ROLE_BENEFITS,
 } from '../../data/landingPreviewData';
 
@@ -93,59 +93,60 @@ export default function LandingPage() {
                 </span>
               </div>
             </div>
-
-            {/* Clean UI Preview Card (explicitly labeled as sample layout) */}
             <div className="lg:col-span-5">
               <div className="rounded-3xl border border-brand-100 bg-white p-5 shadow-elevated sm:p-6">
                 <div className="flex items-center justify-between border-b border-slate-100 pb-4">
                   <div>
-                    <p className="text-sm font-bold text-slate-900">Job Feed Preview</p>
+                    <p className="text-sm font-bold text-slate-900">Latest jobs</p>
                     <p className="text-xs text-slate-500">
-                      Sample layout · Not live database records
+                      Recently posted opportunities
                     </p>
                   </div>
-                  <Badge variant="slate">UI Preview</Badge>
+                  <Badge variant="slate">Published</Badge>
                 </div>
 
                 <div className="mt-4 space-y-3">
-                  {PREVIEW_SAMPLE_ROLES.map((item) => (
-                    <div
-                      key={item.id}
-                      className="rounded-xl border border-slate-100 bg-slate-50/70 p-3.5 transition-colors hover:border-brand-200 hover:bg-brand-50/30"
-                    >
-                      <div className="flex items-start justify-between gap-3">
-                        <div className="flex items-start gap-3">
-                          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand-600/10 text-brand-700">
-                            <Building2 className="h-4 w-4" aria-hidden="true" />
+                  <JobData params={{ limit: 3 }}>
+                    {({ jobs }) => jobs.length === 0 ? (
+                      <p className="py-6 text-sm text-slate-500">No published jobs yet. Check back soon.</p>
+                    ) : jobs.map((item) => (
+                        <Link to={getJobDetailsPath(item._id)} key={item._id}
+                          className="block [overflow-wrap:anywhere] rounded-xl border border-slate-100 bg-slate-50/70 p-3.5 transition-colors hover:border-brand-200 hover:bg-brand-50/30"
+                        >
+                          <div className="flex items-start justify-between gap-3">
+                            <div className="flex items-start gap-3">
+                              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand-600/10 text-brand-700">
+                                <Building2 className="h-4 w-4" aria-hidden="true" />
+                              </div>
+                              <div>
+                                <p className="text-sm font-semibold text-slate-900">
+                                  {item.title}
+                                </p>
+                                <p className="text-xs text-slate-500">{item.companyName}</p>
+                              </div>
+                            </div>
+                            <span className="shrink-0 rounded-full bg-white px-2.5 py-0.5 text-[11px] font-medium text-brand-700 ring-1 ring-brand-100">
+                              {item.workplaceType}
+                            </span>
                           </div>
-                          <div>
-                            <p className="text-sm font-semibold text-slate-900">
-                              {item.title}
-                            </p>
-                            <p className="text-xs text-slate-500">{item.company}</p>
+                          <div className="mt-2.5 flex items-center gap-1.5 text-xs text-slate-500">
+                            <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
+                            <span>{item.location}</span>
                           </div>
-                        </div>
-                        <span className="shrink-0 rounded-full bg-white px-2.5 py-0.5 text-[11px] font-medium text-brand-700 ring-1 ring-brand-100">
-                          {item.category}
-                        </span>
-                      </div>
-                      <div className="mt-2.5 flex items-center gap-1.5 text-xs text-slate-500">
-                        <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span>{item.location}</span>
-                      </div>
-                    </div>
-                  ))}
+                        </Link>
+                      ))}
+                  </JobData>
                 </div>
 
                 <div className="mt-5 flex items-center justify-between rounded-xl bg-brand-50 px-4 py-3 text-xs text-brand-800">
                   <span className="font-medium">
-                    Live listings load via <code className="font-mono">GET /api/jobs</code>
+                    Search by title, company or skill
                   </span>
                   <Link
                     to={ROUTES.JOBS}
                     className="font-semibold text-brand-700 hover:underline shrink-0 ml-2"
                   >
-                    Open →
+                    Browse all
                   </Link>
                 </div>
               </div>

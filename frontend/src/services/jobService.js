@@ -9,13 +9,13 @@ import api, { unwrapApiResponse } from './api';
  *   DELETE /api/jobs/:id
  */
 export const jobService = {
-  async getJobs(params = {}) {
-    const response = await api.get('/jobs', { params });
+  async getJobs(params = {}, signal) {
+    const response = await api.get('/jobs', { params, signal });
     return unwrapApiResponse(response);
   },
 
-  async getJobById(id) {
-    const response = await api.get(`/jobs/${encodeURIComponent(id)}`);
+  async getJobById(id, signal) {
+    const response = await api.get(`/jobs/${encodeURIComponent(id)}`, { signal });
     return unwrapApiResponse(response);
   },
 

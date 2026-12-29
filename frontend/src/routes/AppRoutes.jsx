@@ -14,6 +14,7 @@ import RegisterPage from '../pages/auth/RegisterPage';
 
 import JobSeekerDashboardPage from '../pages/jobSeeker/JobSeekerDashboardPage';
 import RecruiterDashboardPage from '../pages/recruiter/RecruiterDashboardPage';
+import JobFormPage from '../pages/recruiter/JobFormPage';
 import AdminDashboardPage from '../pages/admin/AdminDashboardPage';
 
 import { ROLES } from '../constants/roles';
@@ -62,8 +63,10 @@ export default function AppRoutes() {
           />
           <Route
             path={ROUTES.RECRUITER_JOBS}
-            element={<Navigate to={ROUTES.RECRUITER_DASHBOARD} replace />}
+            element={<JobsPage manage />}
           />
+          <Route path={ROUTES.NEW_JOB} element={<JobFormPage />} />
+          <Route path={ROUTES.EDIT_JOB} element={<JobFormPage />} />
           <Route
             path={ROUTES.RECRUITER_APPLICATIONS}
             element={<Navigate to={ROUTES.RECRUITER_DASHBOARD} replace />}

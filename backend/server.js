@@ -25,11 +25,19 @@ app.use(
   rateLimit({
     windowMs: 15 * 60 * 1000,
     limit: 100,
+    message: { success: false, message: "Too many requests. Please try again later." },
     standardHeaders: "draft-8",
     legacyHeaders: false,
   }),
 );
 app.use("/api/auth", authRoutes);
+app.use("/api/jobs", require("./routes/jobRoutes"));
+app.use((error, req, res, next) => {
+  if (error.type === "entity.parse.failed" || error.type === "entity.too.large") {
+    return res.status(error.status).json({ success: false, message: "Malformed or oversized request." });
+  }
+  next(error);
+});
 
 app.get("/", (req, res) => {
   res.json({
@@ -71,4 +79,5 @@ const startServer = async () => {
   });
 };
 
-startServer();
+if (require.main === module) startServer();
+module.exports = app;

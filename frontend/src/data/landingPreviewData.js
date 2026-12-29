@@ -1,14 +1,3 @@
-/**
- * TEMPORARY DEVELOPMENT / STATIC MARKETING CONTENT
- * ------------------------------------------------
- * This file contains static product copy and clearly labeled UI preview items
- * for the Landing Page only. NONE of these entries represent live MongoDB
- * database records or real job listings from the backend.
- *
- * Replace preview sections with live calls to GET /api/jobs once the backend
- * Job APIs are implemented and connected.
- */
-
 export const PLATFORM_HIGHLIGHTS = [
   {
     id: 'role-based',
@@ -87,27 +76,3 @@ export const ROLE_BENEFITS = {
     ],
   },
 };
-
-export const PREVIEW_SAMPLE_ROLES = [
-  {
-    id: 'preview-1',
-    title: 'Frontend Software Engineer',
-    company: 'Sample Company A',
-    location: 'Remote · Full-time',
-    category: 'Engineering',
-  },
-  {
-    id: 'preview-2',
-    title: 'Product Designer (UI/UX)',
-    company: 'Sample Company B',
-    location: 'Hybrid · Full-time',
-    category: 'Design',
-  },
-  {
-    id: 'preview-3',
-    title: 'Backend API Developer',
-    company: 'Sample Company C',
-    location: 'On-site · Full-time',
-    category: 'Platform',
-  },
-];
