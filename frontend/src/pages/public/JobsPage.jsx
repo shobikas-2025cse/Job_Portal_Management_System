@@ -107,6 +107,7 @@ export default function JobsPage({ manage = false }) {
                   <div className="mt-auto flex flex-wrap items-center gap-4 border-t border-slate-100 pt-4 text-sm font-semibold text-brand-600">
                     <Link className="mr-auto inline-flex items-center gap-1 hover:underline" to={getJobDetailsPath(job._id)} state={{ from: location.pathname + location.search }}>Details <ArrowRight size={15} /></Link>
                     {manage && <>
+                      <Link to={ROUTES.JOB_APPLICANTS.replace(':jobId', job._id)}>Applicants</Link>
                       <Link to={ROUTES.RECRUITER_JOBS + '/' + job._id + '/edit'}>Edit</Link>
                       <Button size="sm" variant="danger" disabled={!!busy} isLoading={busy === job._id} onClick={() => remove(job, jobs.length === 1)}>Delete</Button>
                     </>}

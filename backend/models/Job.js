@@ -18,6 +18,7 @@ const jobSchema = new mongoose.Schema({
   salaryMax: { type: Number, min: 0 },
   skills: { type: [text(60)], validate: skills => skills.length <= 30 },
   applicationDeadline: Date,
+  applicationCount: { type: Number, default: 0, select: false },
   status: { type: String, enum: statuses, required: true, default: "draft" },
   createdBy: { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true, immutable: true },
 }, { timestamps: true, optimisticConcurrency: true });

@@ -1,18 +1,16 @@
-import MilestoneNotice from '../../components/common/MilestoneNotice';
+import { Link } from 'react-router-dom';
+import Card from '../../components/common/Card';
 import { ROUTES } from '../../constants/routes';
 
 export default function JobSeekerDashboardPage() {
   return (
-    <MilestoneNotice
-      title="Job Seeker Dashboard"
-      description="Your personal job search overview, submitted application tracker, and profile management views are scheduled for the next milestone."
-      plannedEndpoints={[
-        'GET /api/applications/my',
-        'GET /api/users/profile',
-        'PATCH /api/users/profile',
-      ]}
-      backTo={ROUTES.JOBS}
-      backLabel="Browse Jobs"
-    />
+    <Card padding="lg">
+      <h1 className="text-3xl font-bold">Job Seeker Dashboard</h1>
+      <p className="mt-3 text-slate-600">Find opportunities and track your applications.</p>
+      <div className="mt-6 flex flex-wrap items-center gap-5 text-sm font-semibold">
+        <Link to={ROUTES.JOBS} className="rounded-xl bg-brand-600 px-5 py-3 text-white">Browse Jobs</Link>
+        <Link to={ROUTES.SEEKER_APPLICATIONS} className="text-brand-600">My Applications</Link>
+      </div>
+    </Card>
   );
 }

@@ -1,6 +1,7 @@
 const router = require("express").Router();
 const { protect, authorizeRoles } = require("../middleware/authMiddleware");
 const { Job } = require("../models/Job");
+const { Application } = require("../models/Application");
 const schemas = require("../validators/job");
 
 const requireRecruiter = authorizeRoles("recruiter");
@@ -58,7 +59,10 @@ router.get("/:id", (req, res, next) => req.headers.authorization ? protect(req, 
     if (req.user?.role === "recruiter") visibility.push({ createdBy: req.user._id });
     const job = await Job.findOne({ _id: req.params.id, $or: visibility }).select("-__v");
     if (!job) return missing(res);
-    send(res, "Job fetched.", { job });
+    const previous = req.user?.role === "job_seeker"
+      ? await Application.exists({ job: job._id, applicant: req.user._id })
+      : null;
+    send(res, "Job fetched.", { job, applicationId: previous?._id });
   });
 
 router.post("/", ...recruiter, validate(schemas.create), async (req, res) => {
@@ -75,8 +79,12 @@ router.patch("/:id", ...recruiter, validate(schemas.update), async (req, res) =>
 });
 
 router.delete("/:id", ...recruiter, async (req, res) => {
-  const result = await Job.deleteOne({ _id: req.params.id, createdBy: req.user._id });
-  if (!result.deletedCount) return missing(res);
+  const owned = { _id: req.params.id, createdBy: req.user._id };
+  const result = await Job.deleteOne({ ...owned, applicationCount: { $not: { $gt: 0 } } });
+  if (!result.deletedCount) {
+    if (!await Job.exists(owned)) return missing(res);
+    return fail(res, 409, "This job has applications. Close it to preserve applicant history.");
+  }
   send(res, "Job deleted.", { id: req.params.id });
 });
 

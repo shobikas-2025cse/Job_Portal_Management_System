@@ -1,7 +1,7 @@
 import PageLoader from '../components/common/PageLoader';
 import { useAuth } from '../hooks/useAuth';
-import { ROLE_DEFAULT_DASHBOARD } from '../constants/roles';
-import { Link, Navigate, Outlet } from 'react-router-dom';
+import { loginDestination } from '../constants/roles';
+import { Link, Navigate, Outlet, useLocation } from 'react-router-dom';
 import { ArrowLeft, CheckCircle2, ShieldCheck } from 'lucide-react';
 import BrandLogo from '../components/common/BrandLogo';
 import { ROUTES } from '../constants/routes';
@@ -17,8 +17,9 @@ const TRUST_POINTS = [
  */
 export default function AuthLayout() {
   const { isLoading, role } = useAuth();
+  const { state } = useLocation();
   if (isLoading) return <PageLoader label="Verifying your session..." />;
-  if (role) return <Navigate to={ROLE_DEFAULT_DASHBOARD[role]} replace />;
+  if (role) return <Navigate to={loginDestination(role, state)} replace />;
 
   return (
     <div className="grid min-h-screen bg-white lg:grid-cols-12">

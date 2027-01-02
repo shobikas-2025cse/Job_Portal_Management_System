@@ -3,6 +3,7 @@ import { ArrowLeft } from 'lucide-react';
 import Card from '../../components/common/Card';
 import Badge from '../../components/common/Badge';
 import JobData from '../../components/jobs/JobData';
+import ApplyForm from '../../components/applications/ApplyForm';
 import { JobMeta } from '../../components/jobs/JobFields';
 import { ROUTES } from '../../constants/routes';
 
@@ -22,7 +23,7 @@ export default function JobDetailsPage() {
         <ArrowLeft size={18} /> Back to jobs
       </Link>
       <JobData id={id}>
-        {({ job }) => (
+        {({ job, applicationId }) => (
           <Card padding="lg" className="space-y-6 [overflow-wrap:anywhere]">
             <div>
               <p className="font-semibold text-brand-600">{job.companyName} · {job.location}</p>
@@ -35,6 +36,7 @@ export default function JobDetailsPage() {
               <p>Posted · {new Date(job.createdAt).toLocaleDateString()}</p>
               <p className="capitalize">Status · {job.status}</p>
             </div>
+            <ApplyForm key={job._id} job={job} applicationId={applicationId} />
             {['description', 'responsibilities', 'requirements'].map(field => job[field] && (
               <section key={field}>
                 <h2 className="mb-2 text-lg font-bold capitalize">{field}</h2>
