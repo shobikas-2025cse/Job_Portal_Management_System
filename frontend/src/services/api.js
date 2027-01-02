@@ -45,7 +45,7 @@ export class ApiError extends Error {
 
 const api = axios.create({
   baseURL: API_BASE_URL,
-  timeout: 15000,
+  timeout: import.meta.env.PROD ? 90000 : 15000,
   headers: {
     'Content-Type': 'application/json',
     Accept: 'application/json',

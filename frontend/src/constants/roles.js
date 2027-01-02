@@ -1,3 +1,5 @@
+import { getJobDetailsPath } from './routes';
+
 /**
  * User roles defined in docs/API_CONTRACT.md.
  * Self-registration supports only JOB_SEEKER and RECRUITER.
@@ -25,3 +27,10 @@ export const ROLE_DEFAULT_DASHBOARD = Object.freeze({
   [ROLES.RECRUITER]: '/recruiter/dashboard',
   [ROLES.ADMIN]: '/admin/dashboard',
 });
+
+export function loginDestination(role, state) {
+  if (role === ROLES.JOB_SEEKER && /^[a-f\d]{24}$/i.test(state?.applyJobId)) {
+    return getJobDetailsPath(state.applyJobId);
+  }
+  return ROLE_DEFAULT_DASHBOARD[role];
+}

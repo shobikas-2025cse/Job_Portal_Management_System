@@ -19,6 +19,9 @@ export const ROUTES = Object.freeze({
   // Recruiter
   RECRUITER_DASHBOARD: '/recruiter/dashboard',
   RECRUITER_JOBS: '/recruiter/jobs',
+  NEW_JOB: '/recruiter/jobs/new',
+  EDIT_JOB: '/recruiter/jobs/:id/edit',
+  JOB_APPLICANTS: '/recruiter/jobs/:jobId/applicants',
   RECRUITER_APPLICATIONS: '/recruiter/applications',
   RECRUITER_PROFILE: '/recruiter/profile',
 

@@ -1,33 +1,39 @@
 import api, { unwrapApiResponse } from './api';
 
-/**
- * Application API service — strictly mapped to docs/API_CONTRACT.md:
- *   POST  /api/applications
- *   GET   /api/applications/my
- *   GET   /api/applications/recruiter
- *   PATCH /api/applications/:id/status
- */
+const path = id => '/applications/' + encodeURIComponent(id);
+
 export const applicationService = {
-  async apply(payload) {
-    const response = await api.post('/applications', payload);
-    return unwrapApiResponse(response);
+  async apply(jobId, form) {
+    return unwrapApiResponse(await api.post(path(jobId), form, {
+      headers: { 'Content-Type': undefined },
+      timeout: 60000,
+    }));
   },
 
-  async getMyApplications(params = {}) {
-    const response = await api.get('/applications/my', { params });
-    return unwrapApiResponse(response);
+  async list({ jobId, ...params }, signal) {
+    const url = jobId ? '/applications/recruiter/jobs/' + encodeURIComponent(jobId) : '/applications/my';
+    return unwrapApiResponse(await api.get(url, { params, signal }));
   },
 
-  async getRecruiterApplications(params = {}) {
-    const response = await api.get('/applications/recruiter', { params });
-    return unwrapApiResponse(response);
+  async details({ id }, signal) {
+    return unwrapApiResponse(await api.get(path(id), { signal }));
   },
 
-  async updateApplicationStatus(id, payload) {
-    const response = await api.patch(
-      `/applications/${encodeURIComponent(id)}/status`,
-      payload
-    );
-    return unwrapApiResponse(response);
+  async summary(_, signal) {
+    return unwrapApiResponse(await api.get('/applications/recruiter/summary', { signal }));
+  },
+
+  async updateApplicationStatus(id, status) {
+    return unwrapApiResponse(await api.patch(path(id) + '/status', { status }));
+  },
+
+  async download(id, extension) {
+    const { data } = await api.get(path(id) + '/resume', { responseType: 'blob', timeout: 60000 });
+    const url = URL.createObjectURL(data);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'resume.' + extension;
+    link.click();
+    window.setTimeout(() => URL.revokeObjectURL(url), 30000);
   },
 };

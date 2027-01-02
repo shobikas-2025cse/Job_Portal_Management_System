@@ -3,6 +3,7 @@ import PublicLayout from '../layouts/PublicLayout';
 import AuthLayout from '../layouts/AuthLayout';
 import DashboardLayout from '../layouts/DashboardLayout';
 import ProtectedRoute from './ProtectedRoute';
+import ApplicationList from '../components/applications/ApplicationList';
 
 import LandingPage from '../pages/public/LandingPage';
 import JobsPage from '../pages/public/JobsPage';
@@ -14,6 +15,7 @@ import RegisterPage from '../pages/auth/RegisterPage';
 
 import JobSeekerDashboardPage from '../pages/jobSeeker/JobSeekerDashboardPage';
 import RecruiterDashboardPage from '../pages/recruiter/RecruiterDashboardPage';
+import JobFormPage from '../pages/recruiter/JobFormPage';
 import AdminDashboardPage from '../pages/admin/AdminDashboardPage';
 
 import { ROLES } from '../constants/roles';
@@ -44,7 +46,7 @@ export default function AppRoutes() {
           />
           <Route
             path={ROUTES.SEEKER_APPLICATIONS}
-            element={<Navigate to={ROUTES.SEEKER_DASHBOARD} replace />}
+            element={<ApplicationList />}
           />
           <Route
             path={ROUTES.SEEKER_PROFILE}
@@ -62,11 +64,14 @@ export default function AppRoutes() {
           />
           <Route
             path={ROUTES.RECRUITER_JOBS}
-            element={<Navigate to={ROUTES.RECRUITER_DASHBOARD} replace />}
+            element={<JobsPage manage />}
           />
+          <Route path={ROUTES.NEW_JOB} element={<JobFormPage />} />
+          <Route path={ROUTES.EDIT_JOB} element={<JobFormPage />} />
+          <Route path={ROUTES.JOB_APPLICANTS} element={<ApplicationList />} />
           <Route
             path={ROUTES.RECRUITER_APPLICATIONS}
-            element={<Navigate to={ROUTES.RECRUITER_DASHBOARD} replace />}
+            element={<RecruiterDashboardPage applications />}
           />
           <Route
             path={ROUTES.RECRUITER_PROFILE}

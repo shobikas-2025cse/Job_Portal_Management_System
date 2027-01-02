@@ -1,17 +1,18 @@
 import { useRef, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { ArrowRight, Lock, Mail } from 'lucide-react';
 import Input from '../../components/common/Input';
 import Button from '../../components/common/Button';
 import Alert from '../../components/common/Alert';
 import { useAuth } from '../../hooks/useAuth';
 import { ROUTES } from '../../constants/routes';
-import { ROLE_DEFAULT_DASHBOARD } from '../../constants/roles';
+import { loginDestination } from '../../constants/roles';
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export default function LoginPage() {
   const navigate = useNavigate();
+  const { state } = useLocation();
   const { login, authError, clearAuthError } = useAuth();
 
   const [formData, setFormData] = useState({
@@ -66,7 +67,7 @@ export default function LoginPage() {
         password: formData.password,
       });
 
-      navigate(ROLE_DEFAULT_DASHBOARD[result.user.role], { replace: true });
+      navigate(loginDestination(result.user.role, state), { replace: true });
     } catch (error) {
       setSubmitError(
         error?.message || 'Unable to sign in. Please verify your credentials and try again.'
